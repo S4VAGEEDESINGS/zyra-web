@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZYRA — Tu día, organizado. Gratis y sin conexión.</title>
+    <meta
+      name="description"
+      content="ZYRA es una suite de productividad para Windows: tareas, proyectos, notas, calendario, enfoque y estadísticas. Gratis, sin Steam y funciona sin internet, sincronizando todo en tu cuenta."
+    />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta property="og:title" content="ZYRA — Tu día, organizado" />
+    <meta
+      property="og:description"
+      content="Suite de productividad para Windows. Gratis, offline-first y con tu cuenta en la nube."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Sprite de iconos -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h16v12l-4 4H4z" /><path d="M16 20v-4h4M8 9h8M8 13h5" /></symbol>
+      <symbol id="i-sticky" viewBox="0 0 24 24"><path d="M5 4h14v10l-5 5H5z" /><path d="M14 19v-5h5" /></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10 21a2 2 0 0 0 4 0" /></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2 2M9 2h6" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></symbol>
+      <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0-5 5L4 16v3h3l5-5a4 4 0 0 0 5-5l-2.5 2.5L12 9z" /></symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 9v12" /></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.5-2 1-2h2a4 4 0 0 0 4-4c0-5-4-10-9-10z" /><circle cx="7.5" cy="11" r="1" /><circle cx="12" cy="7.5" r="1" /><circle cx="16.5" cy="11" r="1" /></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.5-10 7 7 0 0 1 13.5 2A4 4 0 0 1 19 18z" /></symbol>
+      <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M7 18a5 5 0 0 1-.5-10M11 8a7 7 0 0 1 9 2 4 4 0 0 1 .5 6" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6" /><path d="M12 7v4" /></symbol>
+    </svg>
+
+    <header class="nav" id="top">
+      <div class="container nav-inner">
+        <a class="brand" href="#top">
+          <img src="assets/icon.png" alt="ZYRA" width="26" height="26" />
+          <span>ZYRA</span>
+        </a>
+        <nav class="nav-links" id="nav-links">
+          <a href="#funciones">Funciones</a>
+          <a href="#cuenta">Cuenta y sincronización</a>
+          <a href="#descargar">Descargar</a>
+          <a href="#donar" id="nav-donate" class="hidden">Donar</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="#descargar" data-download-link>Descargar</a>
+          <button class="nav-toggle" id="nav-toggle" aria-label="Menú">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="badge">Gratis · Sin Steam · Offline-first</span>
+            <h1>Tu día, <span class="accent">organizado</span>.<br />Sin complicaciones.</h1>
+            <p>
+              ZYRA reúne tus tareas, proyectos, notas, calendario, metas y sesiones de enfoque en
+              una sola app de escritorio ligera para Windows. Funciona sin internet y guarda todo
+              en tu cuenta para que nunca pierdas nada.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#descargar" data-download-link>
+                <svg class="icon"><use href="#i-download" /></svg>
+                Descargar para Windows
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#funciones">Ver funciones</a>
+            </div>
+            <ul class="hero-points">
+              <li><svg class="icon"><use href="#i-check" /></svg> Ligero y rápido</li>
+              <li><svg class="icon"><use href="#i-check" /></svg> Funciona sin internet</li>
+              <li><svg class="icon"><use href="#i-check" /></svg> Cuenta y respaldo en la nube</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="app-mock">
+              <div class="app-titlebar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="app-title">ZYRA</span>
+              </div>
+              <div class="app-body">
+                <aside class="app-side">
+                  <div class="side-item active"><span class="sq"></span>Panel</div>
+                  <div class="side-item"><span class="sq"></span>Tareas</div>
+                  <div class="side-item"><span class="sq"></span>Proyectos</div>
+                  <div class="side-item"><span class="sq"></span>Calendario</div>
+                  <div class="side-item"><span class="sq"></span>Notas</div>
+                  <div class="side-item"><span class="sq"></span>Enfoque</div>
+                  <div class="side-spacer"></div>
+                  <div class="side-user"><span class="avatar">A</span> Alex</div>
+                </aside>
+                <div class="app-main">
+                  <div class="mock-greeting">
+                    <small>Buenos días, Alex</small>
+                    <h3>Tu día de un vistazo</h3>
+                  </div>
+                  <div class="mock-stats">
+                    <div><b>12</b><span>Tareas</span></div>
+                    <div><b>75m</b><span>Enfoque</span></div>
+                    <div><b>8</b><span>Notas</span></div>
+                    <div><b>3</b><span>Metas</span></div>
+                  </div>
+                  <div class="mock-card">
+                    <div class="mock-card-title">Tareas de hoy</div>
+                    <div class="mock-task"><i class="done"></i><span class="strike">Diseñar portada</span></div>
+                    <div class="mock-task"><i></i><span>Preparar presentación</span><em>Alta</em></div>
+                    <div class="mock-task"><i></i><span>Responder correos</span></div>
+                  </div>
+                  <div class="mock-card">
+                    <div class="mock-card-title">Meta semanal</div>
+                    <div class="mock-bar"><span style="width: 68%"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="funciones">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Funciones</span>
+            <h2>Todo lo que necesitas, en un solo sitio</h2>
+            <p>Sin suscripciones, sin anuncios y sin depender de la nube para trabajar.</p>
+          </div>
+          <div class="features">
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-check" /></svg></div>
+              <h3>Tareas y subtareas</h3>
+              <p>Prioridades, fechas límite, etiquetas, proyectos y subtareas con seguimiento.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-folder" /></svg></div>
+              <h3>Proyectos con tablero</h3>
+              <p>Arrastra notas entre columnas (Ideas, Por hacer, En curso, Hecho) y trae tus notas al tablero.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-user" /></svg></div>
+              <h3>Colaboración con roles</h3>
+              <p>Invita a otros usuarios a tus proyectos como Lector (solo ver) o Colaborador (editar el tablero).</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-calendar" /></svg></div>
+              <h3>Calendario</h3>
+              <p>Vista mensual, agenda diaria y próximos eventos a mano.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-note" /></svg></div>
+              <h3>Notas enriquecidas</h3>
+              <p>Editor con formato, listas, citas, enlaces y grupos para organizarte.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-sticky" /></svg></div>
+              <h3>Notas rápidas</h3>
+              <p>Post-its con colores para esas ideas que no pueden esperar.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-target" /></svg></div>
+              <h3>Metas con hitos</h3>
+              <p>Define objetivos, actualiza tu progreso y marca hitos intermedios.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-bell" /></svg></div>
+              <h3>Recordatorios</h3>
+              <p>Notificaciones nativas de Windows, con repetición diaria, semanal o mensual.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-timer" /></svg></div>
+              <h3>Modo enfoque</h3>
+              <p>Temporizador Pomodoro con descansos cortos y largos configurables.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-chart" /></svg></div>
+              <h3>Estadísticas y logros</h3>
+              <p>Gráficas de productividad, racha de días y logros desbloqueables.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-tools" /></svg></div>
+              <h3>Herramientas</h3>
+              <p>Calculadora, reloj mundial, cronómetro, generador de contraseñas y más.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-layout" /></svg></div>
+              <h3>Panel personalizable</h3>
+              <p>Elige qué widgets ves, su tamaño y su orden.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-heart" /></svg></div>
+              <h3>Gratis, sin Steam</h3>
+              <p>Sin tienda, sin suscripción y sin anuncios. Si te sirve, puedes apoyar el proyecto con una donación.</p>
+            </article>
+            <article class="feature">
+              <div class="feature-icon"><svg class="icon"><use href="#i-palette" /></svg></div>
+              <h3>Temas e idiomas</h3>
+              <p>7 colores de acento, 5 fondos, tamaño de texto y 5 idiomas.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="cuenta">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Cuenta y sincronización</span>
+            <h2>Tus datos te siguen, aunque cambies de PC</h2>
+            <p>
+              ZYRA está diseñada offline-first: la app nunca deja de funcionar por no tener
+              internet, y todo lo que haces se sube a tu cuenta en cuanto vuelve la conexión.
+            </p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-icon"><svg class="icon"><use href="#i-user" /></svg></div>
+              <span class="step-num">01</span>
+              <h3>Crea tu cuenta</h3>
+              <p>Regístrate gratis con tu correo. Sin tarjetas, sin Steam y sin ataduras.</p>
+            </div>
+            <div class="step">
+              <div class="step-icon"><svg class="icon"><use href="#i-offline" /></svg></div>
+              <span class="step-num">02</span>
+              <h3>Trabaja sin internet</h3>
+              <p>Todo se guarda al instante en tu PC. Cuando vuelves a conectarte, se sincroniza solo.</p>
+            </div>
+            <div class="step">
+              <div class="step-icon"><svg class="icon"><use href="#i-refresh" /></svg></div>
+              <span class="step-num">03</span>
+              <h3>Reinstala y recupera</h3>
+              <p>Formateas Windows, instalas ZYRA, inicias sesión y vuelven tus tareas, notas y ajustes.</p>
+            </div>
+          </div>
+          <div class="trust-row">
+            <span><svg class="icon"><use href="#i-shield" /></svg> Datos guardados en tu cuenta, nunca vendidos</span>
+            <span><svg class="icon"><use href="#i-cloud" /></svg> Sincronización automática</span>
+            <span><svg class="icon"><use href="#i-download" /></svg> Exporta e importa copias cuando quieras</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="descargar">
+        <div class="container">
+          <div class="download-card">
+            <div class="download-copy">
+              <span class="eyebrow">Descarga</span>
+              <h2>ZYRA para Windows</h2>
+              <p>
+                Instalador ligero, sin dependencias raras y con actualizaciones automáticas.
+                También puedes importar tus datos de la versión anterior desde Ajustes.
+              </p>
+              <div class="download-actions">
+                <a class="btn btn-primary btn-lg" id="download-btn" href="#descargar">
+                  <svg class="icon"><use href="#i-download" /></svg>
+                  <span id="download-btn-label">Descargar instalador</span>
+                </a>
+                <span class="download-meta" id="download-meta">Windows 10/11 · 64-bit</span>
+              </div>
+              <ul class="download-notes">
+                <li><svg class="icon"><use href="#i-check" /></svg> Version <strong id="download-version">2.0.0</strong></li>
+                <li><svg class="icon"><use href="#i-check" /></svg> Requiere WebView2 (incluido en Windows 11)</li>
+                <li><svg class="icon"><use href="#i-check" /></svg> Actualizaciones automáticas integradas</li>
+              </ul>
+            </div>
+            <div class="download-badge" aria-hidden="true">
+              <img src="assets/icon.png" alt="" width="96" height="96" />
+              <span>Gratis para siempre</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt hidden" id="donar">
+        <div class="container donate">
+          <div class="donate-icon"><svg class="icon"><use href="#i-heart" /></svg></div>
+          <h2>ZYRA es gratis. Si te ayuda, invítame a un café.</h2>
+          <p>Las donaciones son opcionales y van directas al desarrollo de nuevos idiomas y funciones.</p>
+          <div class="donate-buttons" id="donate-buttons"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <img src="assets/icon.png" alt="ZYRA" width="22" height="22" />
+          <span>ZYRA</span>
+        </div>
+        <p class="footer-note">
+          © <span id="year"></span> ZYRA · Productividad para Windows, gratis y sin Steam.
+        </p>
+        <nav class="footer-links">
+          <a href="#funciones">Funciones</a>
+          <a href="#cuenta">Cuenta</a>
+          <a href="#descargar">Descargar</a>
+          <a href="#donar" id="footer-donate" class="hidden">Donar</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="site.config.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
