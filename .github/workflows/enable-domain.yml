@@ -1,0 +1,66 @@
+name: Enable custom domain
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  enable-domain:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check DNS for zyra.is-a.dev
+        id: dns
+        run: |
+          DATA=$(curl -fsS "https://dns.google/resolve?name=zyra.is-a.dev&type=CNAME" || echo '{}')
+          TARGET=$(echo "$DATA" | jq -r '.Answer[0].data // empty' | sed 's/\.$//' | tr 'A-Z' 'a-z')
+          echo "CNAME target: $TARGET"
+          if [ "$TARGET" = "s4vageedesings.github.io" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "DNS not pointing to GitHub Pages yet."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.dns.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Ensure CNAME file
+        if: steps.dns.outputs.ready == 'true'
+        run: |
+          if [ ! -f CNAME ] || [ "$(cat CNAME | tr -d '\r\n')" != "zyra.is-a.dev" ]; then
+            printf 'zyra.is-a.dev\n' > CNAME
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add CNAME
+            git commit -m "Add CNAME for zyra.is-a.dev"
+            git push
+            echo "CNAME committed"
+          else
+            echo "CNAME already present"
+          fi
+
+      - name: Configure GitHub Pages custom domain
+        if: steps.dns.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Current Pages config:"
+          curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" | jq '{cname, https_enforced, status, https_certificate}'
+
+          echo "Setting custom domain..."
+          curl -sS -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            -d '{"cname":"zyra.is-a.dev"}' | jq -c '{cname, https_enforced}' || true
+
+          sleep 20
+          echo "Enabling HTTPS enforcement..."
+          curl -sS -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            -d '{"cname":"zyra.is-a.dev","https_enforced":true}' | jq -c '{cname, https_enforced, https_certificate}' || true
