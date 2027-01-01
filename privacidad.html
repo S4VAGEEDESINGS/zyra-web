@@ -47,8 +47,17 @@
         <h2>Datos dentro de la aplicación ZYRA</h2>
         <ul>
           <li>
+            <strong>Cifrado local:</strong> los datos guardados en tu equipo se cifran en reposo
+            con AES-256-GCM; en Windows la clave maestra está protegida con DPAPI. Las sesiones de
+            tu cuenta en la nube también se guardan cifradas.
+          </li>
+          <li>
             <strong>Modo sin cuenta:</strong> tus tareas, notas, proyectos, eventos y ajustes se
             guardan solo en tu equipo.
+          </li>
+          <li>
+            <strong>Contraseñas:</strong> se almacenan con PBKDF2-SHA256 (210.000 rondas) y el PIN
+            de bloqueo se verifica igual, con espera progresiva tras intentos fallidos.
           </li>
           <li>
             <strong>Con cuenta:</strong> para sincronizar entre dispositivos se guardan tu correo,
