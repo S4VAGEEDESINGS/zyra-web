@@ -9,6 +9,13 @@
       content="ZYRA es una suite de productividad para Windows: tareas, proyectos, notas, calendario, enfoque y estadísticas. Gratis, sin Steam y funciona sin internet, sincronizando todo en tu cuenta."
     />
     <meta name="theme-color" content="#0a0a0f" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; font-src 'self'"
+    />
+    <link rel="canonical" href="https://s4vageedesings.github.io/zyra-web/" />
+    <meta property="og:url" content="https://s4vageedesings.github.io/zyra-web/" />
     <meta property="og:title" content="ZYRA — Tu día, organizado" />
     <meta
       property="og:description"
@@ -51,6 +58,7 @@
         </a>
         <nav class="nav-links" id="nav-links">
           <a href="#funciones">Funciones</a>
+          <a href="#seguridad">Seguridad</a>
           <a href="#cuenta">Cuenta y sincronización</a>
           <a href="#descargar">Descargar</a>
           <a href="#donar" id="nav-donate" class="hidden">Donar</a>
@@ -273,15 +281,98 @@
                 <span class="download-meta" id="download-meta">Windows 10/11 · 64-bit</span>
               </div>
               <ul class="download-notes">
-                <li><svg class="icon"><use href="#i-check" /></svg> Version <strong id="download-version">2.0.0</strong></li>
+                <li><svg class="icon"><use href="#i-check" /></svg> Versión <strong id="download-version">2.1.23</strong></li>
                 <li><svg class="icon"><use href="#i-check" /></svg> Requiere WebView2 (incluido en Windows 11)</li>
-                <li><svg class="icon"><use href="#i-check" /></svg> Actualizaciones automáticas integradas</li>
+                <li><svg class="icon"><use href="#i-check" /></svg> Actualizaciones firmadas y verificadas automáticamente</li>
+                <li id="download-hash-row" class="hidden">
+                  <svg class="icon"><use href="#i-shield" /></svg>
+                  SHA-256 <code id="download-hash" class="hash"></code>
+                </li>
               </ul>
+              <p class="download-trust">
+                <svg class="icon"><use href="#i-shield" /></svg>
+                <span>
+                  ¿Windows muestra un aviso al instalarlo? Te explicamos por qué y cómo
+                  verificarlo en <a href="#seguridad">Seguridad</a>.
+                </span>
+              </p>
             </div>
             <div class="download-badge" aria-hidden="true">
               <img src="assets/icon.png" alt="" width="96" height="96" />
               <span>Gratis para siempre</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="seguridad">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Seguridad y transparencia</span>
+            <h2>Esta web no te pide contraseñas ni datos de pago</h2>
+            <p>
+              ZYRA es una aplicación de escritorio de código abierto. Aquí tienes qué hace esta
+              página, cómo se protegen tus datos y por qué algunos antivirus pueden dar un falso
+              positivo.
+            </p>
+          </div>
+          <div class="security-grid">
+            <article class="security-card">
+              <div class="security-icon"><svg class="icon"><use href="#i-user" /></svg></div>
+              <h3>Sin formularios ni phishing</h3>
+              <p>
+                Esta página es estática y no tiene formularios, campos de contraseña, pagos ni
+                scripts externos. Solo carga archivos propios y consulta la API pública de GitHub
+                para obtener el último instalador oficial. Tu cuenta se crea dentro de la app.
+              </p>
+            </article>
+            <article class="security-card">
+              <div class="security-icon"><svg class="icon"><use href="#i-shield" /></svg></div>
+              <h3>Código fuente y comprobaciones</h3>
+              <p>
+                El código está publicado en
+                <a href="https://github.com/S4VAGEEDESINGS/zyra" target="_blank" rel="noopener noreferrer">GitHub</a>
+                y cada release incluye su instalador y su archivo <code>SHA256SUMS.txt</code>.
+                También puedes compilarlo tú mismo con Tauri.
+              </p>
+            </article>
+            <article class="security-card">
+              <div class="security-icon"><svg class="icon"><use href="#i-cloud" /></svg></div>
+              <h3>Avisos de Windows y antivirus</h3>
+              <p>
+                El instalador todavía no está firmado con un certificado de desarrollador de pago,
+                así que SmartScreen muestra «Windows protegió tu PC» y algunos motores de VirusTotal
+                marcan falsos positivos por heurística. Es habitual en instaladores NSIS sin firma.
+                Verifica el SHA-256 del archivo descargado antes de ejecutarlo.
+              </p>
+            </article>
+            <article class="security-card">
+              <div class="security-icon"><svg class="icon"><use href="#i-refresh" /></svg></div>
+              <h3>Actualizaciones firmadas</h3>
+              <p>
+                Las actualizaciones automáticas de la app usan firma criptográfica (minisign): solo
+                se instalan paquetes firmados con la clave privada del proyecto, que nunca se
+                publica. Esta web solo enlaza al último release oficial de GitHub.
+              </p>
+            </article>
+            <article class="security-card">
+              <div class="security-icon"><svg class="icon"><use href="#i-offline" /></svg></div>
+              <h3>Tus datos, bajo tu control</h3>
+              <p>
+                Los datos se guardan en tu equipo (SQLite) y solo se sincronizan con tu cuenta en
+                Supabase si inicias sesión. No hay anuncios, rastreadores ni venta de datos. Consulta
+                la <a href="privacidad.html">política de privacidad</a>.
+              </p>
+            </article>
+            <article class="security-card">
+              <div class="security-icon"><svg class="icon"><use href="#i-download" /></svg></div>
+              <h3>Dónde descargar</h3>
+              <p>
+                Descarga siempre desde el botón de esta web o desde
+                <a href="https://github.com/S4VAGEEDESINGS/zyra/releases/latest" target="_blank" rel="noopener noreferrer">las releases de GitHub</a>.
+                Desconfía de copias subidas a otros sitios y comprueba la huella SHA-256.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -307,8 +398,9 @@
         </p>
         <nav class="footer-links">
           <a href="#funciones">Funciones</a>
-          <a href="#cuenta">Cuenta</a>
-          <a href="#descargar">Descargar</a>
+          <a href="#seguridad">Seguridad</a>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="https://github.com/S4VAGEEDESINGS/zyra" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="#donar" id="footer-donate" class="hidden">Donar</a>
         </nav>
       </div>

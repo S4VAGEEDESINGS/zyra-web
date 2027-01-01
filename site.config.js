@@ -3,7 +3,7 @@
 
 window.ZYRA_CONFIG = {
   // Versión mostrada en la web
-  version: "2.0.1",
+  version: "2.1.23",
 
   // Repositorio de GitHub con las releases (ej: "tu-usuario/zyra").
   // Si lo rellenas, el botón de descarga cogerá automáticamente el

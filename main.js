@@ -5,6 +5,8 @@
   var downloadLabel = document.getElementById("download-btn-label");
   var downloadMeta = document.getElementById("download-meta");
   var downloadVersion = document.getElementById("download-version");
+  var downloadHashRow = document.getElementById("download-hash-row");
+  var downloadHash = document.getElementById("download-hash");
 
   function setDownloadUrl(url) {
     downloadButtons.forEach(function (el) {
@@ -48,6 +50,12 @@
         setDownloadUrl(exe.browser_download_url);
         if (downloadVersion && release.tag_name) {
           downloadVersion.textContent = String(release.tag_name).replace(/^v/, "");
+        }
+        if (downloadHashRow && downloadHash && exe.digest) {
+          downloadHash.textContent = String(exe.digest)
+            .replace(/^sha256:/i, "")
+            .toLowerCase();
+          downloadHashRow.classList.remove("hidden");
         }
         if (downloadMeta) {
           var mb = exe.size ? (exe.size / (1024 * 1024)).toFixed(1) + " MB · " : "";

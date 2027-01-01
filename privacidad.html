@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'"
+    />
+    <title>Privacidad — ZYRA</title>
+    <meta
+      name="description"
+      content="Política de privacidad de ZYRA: qué datos usa la app, dónde se guardan y qué hace esta web."
+    />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="index.html">
+          <img src="assets/icon.png" alt="ZYRA" width="26" height="26" />
+          <span>ZYRA</span>
+        </a>
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="index.html#descargar">Descargar</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="legal">
+        <a class="back-link" href="index.html">← Volver al inicio</a>
+        <h1>Política de privacidad</h1>
+        <p class="legal-lead">Última actualización: enero de 2027</p>
+
+        <h2>Esta página web</h2>
+        <p>
+          Esta web es un sitio estático alojado en GitHub Pages. No tiene formularios, cuentas,
+          cookies de seguimiento, analítica ni publicidad. Para mostrar el botón de descarga
+          actualizado se consulta la API pública de GitHub; esa petición la hace tu navegador
+          directamente contra GitHub, sin pasar por servidores nuestros.
+        </p>
+
+        <h2>Datos dentro de la aplicación ZYRA</h2>
+        <ul>
+          <li>
+            <strong>Modo sin cuenta:</strong> tus tareas, notas, proyectos, eventos y ajustes se
+            guardan solo en tu equipo.
+          </li>
+          <li>
+            <strong>Con cuenta:</strong> para sincronizar entre dispositivos se guardan tu correo,
+            nombre visible y tus datos de la app en nuestra base de datos de Supabase (alojada en la
+            UE). La contraseña se gestiona de forma cifrada por Supabase Auth y nunca se envía a
+            esta web.
+          </li>
+          <li>
+            <strong>Proyectos compartidos, amigos y chat:</strong> la información necesaria para
+            colaborar (miembros, notas del tablero, mensajes, archivos adjuntos del chat del
+            proyecto) se guarda en Supabase y solo es accesible para los miembros del proyecto o
+            chat correspondiente.
+          </li>
+          <li>
+            <strong>Archivos adjuntos del chat:</strong> los archivos que adjuntas se guardan
+            dentro del proyecto compartido y se eliminan automáticamente cuando caduca el plazo que
+            elijas.
+          </li>
+        </ul>
+
+        <h2>Lo que no hacemos</h2>
+        <p>
+          No vendemos tus datos, no mostramos anuncios ni perfilamos a los usuarios. No pedimos
+          datos bancarios ni contraseñas desde esta web.
+        </p>
+
+        <h2>Actualizaciones automáticas</h2>
+        <p>
+          La app comprueba las actualizaciones consultando las releases de GitHub y solo instala
+          paquetes que lleven una firma criptográfica válida del proyecto.
+        </p>
+
+        <h2>Eliminar tu cuenta y tus datos</h2>
+        <p>
+          Puedes cerrar sesión y borrar los datos locales cuando quieras. Para eliminar tu cuenta y
+          los datos sincronizados, abre un
+          <a href="https://github.com/S4VAGEEDESINGS/zyra/issues" target="_blank" rel="noopener noreferrer">issue en GitHub</a>
+          y te ayudaremos a tramitarlo.
+        </p>
+
+        <h2>Contacto</h2>
+        <p>
+          Para dudas sobre privacidad o seguridad puedes escribirnos mediante
+          <a href="https://github.com/S4VAGEEDESINGS/zyra/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+          o consultar <a href="https://github.com/S4VAGEEDESINGS/zyra" target="_blank" rel="noopener noreferrer">el código fuente</a>.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
